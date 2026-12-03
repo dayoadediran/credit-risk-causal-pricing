@@ -1,0 +1,7 @@
+derived_race,decisioned_apps,raw_approval_rate_pct,raw_adverse_impact_ratio,avg_dti_pct,avg_cltv_pct,median_income_usd,median_rate_spread_pct,high_spread_rate_pct
+White,7406325,87.62,1.0,39.43,84.66,97000.0,0.304,6.84
+Black or African American,1063775,74.48,0.85,44.06,93.17,81000.0,0.44,10.66
+Asian,807096,89.94,1.0265,39.49,80.52,138000.0,0.031,3.13
+American Indian or Alaska Native,83833,72.97,0.8328,42.34,89.84,76000.0,0.377,10.76
+2 or more minority races,28731,76.6,0.8742,43.64,90.31,89000.0,0.238,7.16
+Native Hawaiian or Other Pacific Islander,22355,80.38,0.9174,43.75,89.64,92000.0,0.298,7.82

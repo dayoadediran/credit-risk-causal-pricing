@@ -1,0 +1,4 @@
+activity_year,total_applications,total_requested_vol_trillions,originated_loans,approved_not_accepted,denied_applications,underwriting_approval_rate_pct,approved_takeup_rate_pct,median_interest_rate_pct,median_rate_spread_pct,avg_dti_pct,avg_cltv_pct
+2022,14320698,4.317,8393204.0,417126.0,2498980.0,77.9,95.27,4.75,0.36,38.72,73.05
+2023,9986258,2.772,5691104.0,308818.0,1994631.0,75.05,94.85,6.875,0.389,40.55,73.83
+2024,10753852,3.118,6175359.0,360545.0,2099789.0,75.68,94.48,6.875,0.332,40.49,73.19

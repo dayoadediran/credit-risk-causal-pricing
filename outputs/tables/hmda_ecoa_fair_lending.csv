@@ -1,0 +1,5 @@
+demographic_group,n_applications,approval_rate_pct,adverse_impact_ratio,passes_80pct_rule,mean_predicted_risk
+White,129940,87.27,1.0,True,0.0758
+Black or African American,18252,75.25,0.8622,True,0.1187
+Asian,13862,88.3,1.0117,True,0.041
+American Indian or Alaska Native,1332,76.58,0.8774,True,0.1072

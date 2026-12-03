@@ -1,0 +1,515 @@
+{
+  "oracle_track": {
+    "n_applicants": 18000,
+    "n_panel_rows": 106809,
+    "dr_profit_ate_usd": -105.9216,
+    "dr_profit_se_usd": 37.366,
+    "naive_profit_diff_usd": 7.2375,
+    "dr_takeup_ate_pp": 25.0,
+    "causal_diagnostics": {
+      "cate_oracle_correlation": 0.3558,
+      "share_positive_true_uplift_pct": 58.1,
+      "dr_pd_ate_pp": -1.24
+    },
+    "reject_inference": [
+      {
+        "model": "Naive_Approved_Only",
+        "population_slice": "Approved_Book",
+        "n_rows": 1463,
+        "actual_rate_pct": 10.25,
+        "predicted_rate_pct": 8.93,
+        "roc_auc": 0.8443,
+        "gini": 0.6886,
+        "ks_stat": 0.5475,
+        "brier_score": 0.06902,
+        "ece": 0.0143
+      },
+      {
+        "model": "Naive_Approved_Only",
+        "population_slice": "Rejected_Book",
+        "n_rows": 3103,
+        "actual_rate_pct": 37.32,
+        "predicted_rate_pct": 36.98,
+        "roc_auc": 0.8908,
+        "gini": 0.7816,
+        "ks_stat": 0.6145,
+        "brier_score": 0.1286,
+        "ece": 0.0124
+      },
+      {
+        "model": "Naive_Approved_Only",
+        "population_slice": "Full_TTD_Population",
+        "n_rows": 4566,
+        "actual_rate_pct": 28.65,
+        "predicted_rate_pct": 27.99,
+        "roc_auc": 0.9016,
+        "gini": 0.8033,
+        "ks_stat": 0.65,
+        "brier_score": 0.10951,
+        "ece": 0.0115
+      },
+      {
+        "model": "IPW_Reject_Inference",
+        "population_slice": "Approved_Book",
+        "n_rows": 1463,
+        "actual_rate_pct": 10.25,
+        "predicted_rate_pct": 8.48,
+        "roc_auc": 0.8419,
+        "gini": 0.6839,
+        "ks_stat": 0.5344,
+        "brier_score": 0.06958,
+        "ece": 0.0186
+      },
+      {
+        "model": "IPW_Reject_Inference",
+        "population_slice": "Rejected_Book",
+        "n_rows": 3103,
+        "actual_rate_pct": 37.32,
+        "predicted_rate_pct": 36.23,
+        "roc_auc": 0.8894,
+        "gini": 0.7789,
+        "ks_stat": 0.6078,
+        "brier_score": 0.12977,
+        "ece": 0.0193
+      },
+      {
+        "model": "IPW_Reject_Inference",
+        "population_slice": "Full_TTD_Population",
+        "n_rows": 4566,
+        "actual_rate_pct": 28.65,
+        "predicted_rate_pct": 27.34,
+        "roc_auc": 0.9005,
+        "gini": 0.801,
+        "ks_stat": 0.6403,
+        "brier_score": 0.11049,
+        "ece": 0.018
+      },
+      {
+        "model": "Fuzzy_Parceling_TTD",
+        "population_slice": "Approved_Book",
+        "n_rows": 1463,
+        "actual_rate_pct": 10.25,
+        "predicted_rate_pct": 9.63,
+        "roc_auc": 0.8484,
+        "gini": 0.6967,
+        "ks_stat": 0.5549,
+        "brier_score": 0.06924,
+        "ece": 0.0181
+      },
+      {
+        "model": "Fuzzy_Parceling_TTD",
+        "population_slice": "Rejected_Book",
+        "n_rows": 3103,
+        "actual_rate_pct": 37.32,
+        "predicted_rate_pct": 41.31,
+        "roc_auc": 0.8907,
+        "gini": 0.7813,
+        "ks_stat": 0.6102,
+        "brier_score": 0.13287,
+        "ece": 0.0466
+      },
+      {
+        "model": "Fuzzy_Parceling_TTD",
+        "population_slice": "Full_TTD_Population",
+        "n_rows": 4566,
+        "actual_rate_pct": 28.65,
+        "predicted_rate_pct": 31.16,
+        "roc_auc": 0.9019,
+        "gini": 0.8039,
+        "ks_stat": 0.6439,
+        "brier_score": 0.11248,
+        "ece": 0.0346
+      }
+    ],
+    "pricing_policies": [
+      {
+        "policy": "1_Status_Quo_No_Discount",
+        "share_receiving_discount_pct": 0.0,
+        "incremental_profit_total_usd": 0.0,
+        "incremental_profit_per_approved_usd": 0.0,
+        "precision_positive_uplift_pct": 0.0
+      },
+      {
+        "policy": "2_Blanket_Rate_Cut_All",
+        "share_receiving_discount_pct": 100.0,
+        "incremental_profit_total_usd": -16170.0,
+        "incremental_profit_per_approved_usd": -6.62,
+        "precision_positive_uplift_pct": 58.1
+      },
+      {
+        "policy": "3_Naive_Prime_Only_Discount",
+        "share_receiving_discount_pct": 53.6,
+        "incremental_profit_total_usd": -92208.0,
+        "incremental_profit_per_approved_usd": -37.77,
+        "precision_positive_uplift_pct": 50.4
+      },
+      {
+        "policy": "4_Causal_DR_Learner_Policy",
+        "share_receiving_discount_pct": 44.1,
+        "incremental_profit_total_usd": 116616.0,
+        "incremental_profit_per_approved_usd": 47.77,
+        "precision_positive_uplift_pct": 80.9
+      },
+      {
+        "policy": "5_Oracle_Upper_Bound",
+        "share_receiving_discount_pct": 58.1,
+        "incremental_profit_total_usd": 202871.0,
+        "incremental_profit_per_approved_usd": 83.11,
+        "precision_positive_uplift_pct": 100.0
+      }
+    ],
+    "ifrs9_stress": [
+      {
+        "scenario": "Baseline (4.1% Unemp)",
+        "peak_unemployment_pct": 4.1,
+        "mean_pd_12m_pct": 8.06,
+        "mean_pd_36m_pct": 15.3,
+        "stage1_ecl_12m_mm": 0.469,
+        "stage2_ecl_lifetime_mm": 0.729,
+        "lifetime_loss_rate_pct": 3.28
+      },
+      {
+        "scenario": "Adverse (+2.5pp Shock)",
+        "peak_unemployment_pct": 6.6,
+        "mean_pd_12m_pct": 11.73,
+        "mean_pd_36m_pct": 21.24,
+        "stage1_ecl_12m_mm": 0.815,
+        "stage2_ecl_lifetime_mm": 1.283,
+        "lifetime_loss_rate_pct": 5.77
+      },
+      {
+        "scenario": "Severely Adverse (+4.5pp CCAR)",
+        "peak_unemployment_pct": 8.6,
+        "mean_pd_12m_pct": 15.73,
+        "mean_pd_36m_pct": 27.42,
+        "stage1_ecl_12m_mm": 1.25,
+        "stage2_ecl_lifetime_mm": 1.969,
+        "lifetime_loss_rate_pct": 8.86
+      }
+    ]
+  },
+  "hmda_real_track": {
+    "total_hmda_rows_queried": 39793397,
+    "modeling_sample_rows": 300000,
+    "fred_macro": [
+      {
+        "activity_year": 2021,
+        "us_unemployment_pct": 5.35,
+        "us_mortgage30_pct": 2.958,
+        "us_fed_funds_pct": 0.08
+      },
+      {
+        "activity_year": 2022,
+        "us_unemployment_pct": 3.65,
+        "us_mortgage30_pct": 5.344,
+        "us_fed_funds_pct": 1.683
+      },
+      {
+        "activity_year": 2023,
+        "us_unemployment_pct": 3.625,
+        "us_mortgage30_pct": 6.807,
+        "us_fed_funds_pct": 5.024
+      },
+      {
+        "activity_year": 2024,
+        "us_unemployment_pct": 4.025,
+        "us_mortgage30_pct": 6.721,
+        "us_fed_funds_pct": 5.143
+      },
+      {
+        "activity_year": 2025,
+        "us_unemployment_pct": 4.264,
+        "us_mortgage30_pct": 6.595,
+        "us_fed_funds_pct": 4.212
+      }
+    ],
+    "macro_funnel": [
+      {
+        "activity_year": 2022,
+        "total_applications": 14320698,
+        "total_requested_vol_trillions": 4.317,
+        "originated_loans": 8393204.0,
+        "approved_not_accepted": 417126.0,
+        "denied_applications": 2498980.0,
+        "underwriting_approval_rate_pct": 77.9,
+        "approved_takeup_rate_pct": 95.27,
+        "median_interest_rate_pct": 4.75,
+        "median_rate_spread_pct": 0.36,
+        "avg_dti_pct": 38.72,
+        "avg_cltv_pct": 73.05
+      },
+      {
+        "activity_year": 2023,
+        "total_applications": 9986258,
+        "total_requested_vol_trillions": 2.772,
+        "originated_loans": 5691104.0,
+        "approved_not_accepted": 308818.0,
+        "denied_applications": 1994631.0,
+        "underwriting_approval_rate_pct": 75.05,
+        "approved_takeup_rate_pct": 94.85,
+        "median_interest_rate_pct": 6.875,
+        "median_rate_spread_pct": 0.389,
+        "avg_dti_pct": 40.55,
+        "avg_cltv_pct": 73.83
+      },
+      {
+        "activity_year": 2024,
+        "total_applications": 10753852,
+        "total_requested_vol_trillions": 3.118,
+        "originated_loans": 6175359.0,
+        "approved_not_accepted": 360545.0,
+        "denied_applications": 2099789.0,
+        "underwriting_approval_rate_pct": 75.68,
+        "approved_takeup_rate_pct": 94.48,
+        "median_interest_rate_pct": 6.875,
+        "median_rate_spread_pct": 0.332,
+        "avg_dti_pct": 40.49,
+        "avg_cltv_pct": 73.19
+      }
+    ],
+    "dti_selection_bias": [
+      {
+        "dti_tier": "1_Low_DTI (<30%)",
+        "total_decisioned": 3416593,
+        "approval_rate_pct": 84.55,
+        "censored_denial_rate_pct": 15.45,
+        "denied_for_credit_history_pct": 43.28,
+        "denied_for_dti_pct": 5.66,
+        "denied_for_collateral_pct": 15.58,
+        "originated_high_spread_risk_pct": 5.38,
+        "median_originated_spread": 0.228
+      },
+      {
+        "dti_tier": "2_Moderate_DTI (30-39%)",
+        "total_decisioned": 4732271,
+        "approval_rate_pct": 88.78,
+        "censored_denial_rate_pct": 11.22,
+        "denied_for_credit_history_pct": 34.99,
+        "denied_for_dti_pct": 3.75,
+        "denied_for_collateral_pct": 21.23,
+        "originated_high_spread_risk_pct": 5.98,
+        "median_originated_spread": 0.299
+      },
+      {
+        "dti_tier": "3_Elevated_DTI (40-49%)",
+        "total_decisioned": 6436843,
+        "approval_rate_pct": 88.15,
+        "censored_denial_rate_pct": 11.85,
+        "denied_for_credit_history_pct": 25.75,
+        "denied_for_dti_pct": 15.27,
+        "denied_for_collateral_pct": 19.35,
+        "originated_high_spread_risk_pct": 6.31,
+        "median_originated_spread": 0.346
+      },
+      {
+        "dti_tier": "4_High_DTI (50%+)",
+        "total_decisioned": 2532204,
+        "approval_rate_pct": 49.0,
+        "censored_denial_rate_pct": 51.0,
+        "denied_for_credit_history_pct": 20.36,
+        "denied_for_dti_pct": 62.62,
+        "denied_for_collateral_pct": 4.42,
+        "originated_high_spread_risk_pct": 8.85,
+        "median_originated_spread": 0.352
+      }
+    ],
+    "hmda_reject_inference": [
+      {
+        "model": "Naive_Originated_Only",
+        "oot_originated_auc": 0.6668,
+        "oot_originated_ks": 0.2389,
+        "oot_originated_ece": 0.0318,
+        "mean_pred_risk_originated_pct": 7.34,
+        "mean_pred_risk_all_denied_pct": 10.11,
+        "mean_pred_risk_credit_history_denied_pct": 10.76
+      },
+      {
+        "model": "IPW_Reject_Inference",
+        "oot_originated_auc": 0.6675,
+        "oot_originated_ks": 0.2387,
+        "oot_originated_ece": 0.0314,
+        "mean_pred_risk_originated_pct": 7.29,
+        "mean_pred_risk_all_denied_pct": 10.19,
+        "mean_pred_risk_credit_history_denied_pct": 10.93
+      },
+      {
+        "model": "Fuzzy_Parceling_TTD",
+        "oot_originated_auc": 0.6684,
+        "oot_originated_ks": 0.2402,
+        "oot_originated_ece": 0.0332,
+        "mean_pred_risk_originated_pct": 7.62,
+        "mean_pred_risk_all_denied_pct": 10.85,
+        "mean_pred_risk_credit_history_denied_pct": 11.62
+      }
+    ],
+    "spread_regression_oot": {
+      "naive_oot_metrics": {
+        "mae": 0.5593,
+        "rmse": 0.7721,
+        "bias": 0.1656
+      },
+      "ipw_oot_metrics": {
+        "mae": 0.5583,
+        "rmse": 0.7712,
+        "bias": 0.1629
+      }
+    },
+    "conformal_shift": {
+      "target_coverage": 0.9,
+      "id_empirical_coverage": 0.9033,
+      "id_avg_width": 1.9513,
+      "oot_static_coverage": 0.865,
+      "oot_static_width": 2.061,
+      "oot_adaptive_coverage": 0.9,
+      "oot_adaptive_width": 2.3407,
+      "q_hat_static": 2.0706
+    },
+    "psi_drift": [
+      {
+        "feature": "interest_rate",
+        "base_mean": 4.6335,
+        "oot_mean": 6.5481,
+        "psi": 4.1558,
+        "sr117_status": "RED (Material Shift)"
+      },
+      {
+        "feature": "rate_spread",
+        "base_mean": 0.4199,
+        "oot_mean": 0.2463,
+        "psi": 0.0633,
+        "sr117_status": "GREEN (Stable)"
+      },
+      {
+        "feature": "annual_income",
+        "base_mean": 129572.4627,
+        "oot_mean": 148073.2354,
+        "psi": 0.0482,
+        "sr117_status": "GREEN (Stable)"
+      },
+      {
+        "feature": "cltv",
+        "base_mean": 76.6882,
+        "oot_mean": 79.6088,
+        "psi": 0.0418,
+        "sr117_status": "GREEN (Stable)"
+      },
+      {
+        "feature": "dti_pct",
+        "base_mean": 37.269,
+        "oot_mean": 39.0394,
+        "psi": 0.0376,
+        "sr117_status": "GREEN (Stable)"
+      },
+      {
+        "feature": "loan_amount",
+        "base_mean": 343886.7586,
+        "oot_mean": 368257.2415,
+        "psi": 0.0214,
+        "sr117_status": "GREEN (Stable)"
+      }
+    ],
+    "monotonic_violations_total": 0,
+    "ecoa_adverse_action_examples": [
+      {
+        "year": 2023,
+        "state": "GA",
+        "dti_pct": 65.0,
+        "cltv": 69.2,
+        "income_usd": 31000.0,
+        "bank_reported_denial_reason": "Debt-to-income ratio",
+        "model_ecoa_top_reasons": [
+          [
+            "Excessive Debt-to-Income (DTI) Ratio",
+            0.0018
+          ],
+          [
+            "Requested Loan Size Relative to Risk Tier",
+            0.0015
+          ],
+          [
+            "Local Market Economic / Collateral Profile",
+            0.0005
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "state": "OK",
+        "dti_pct": 65.0,
+        "cltv": 96.5,
+        "income_usd": 81000.0,
+        "bank_reported_denial_reason": "Debt-to-income ratio",
+        "model_ecoa_top_reasons": [
+          [
+            "High Combined Loan-to-Value (Collateral Leverage)",
+            0.1052
+          ],
+          [
+            "Government-Insured Product Risk Tier",
+            0.0943
+          ],
+          [
+            "Excessive Debt-to-Income (DTI) Ratio",
+            0.0113
+          ]
+        ]
+      },
+      {
+        "year": 2024,
+        "state": "MI",
+        "dti_pct": 65.0,
+        "cltv": 96.5,
+        "income_usd": 28000.0,
+        "bank_reported_denial_reason": "Debt-to-income ratio",
+        "model_ecoa_top_reasons": [
+          [
+            "Government-Insured Product Risk Tier",
+            0.1616
+          ],
+          [
+            "High Combined Loan-to-Value (Collateral Leverage)",
+            0.1484
+          ],
+          [
+            "Requested Loan Size Relative to Risk Tier",
+            0.0944
+          ]
+        ]
+      }
+    ],
+    "fair_lending_oot": [
+      {
+        "demographic_group": "White",
+        "n_applications": 129940,
+        "approval_rate_pct": 87.27,
+        "adverse_impact_ratio": 1.0,
+        "passes_80pct_rule": true,
+        "mean_predicted_risk": 0.0758
+      },
+      {
+        "demographic_group": "Black or African American",
+        "n_applications": 18252,
+        "approval_rate_pct": 75.25,
+        "adverse_impact_ratio": 0.8622,
+        "passes_80pct_rule": true,
+        "mean_predicted_risk": 0.1187
+      },
+      {
+        "demographic_group": "Asian",
+        "n_applications": 13862,
+        "approval_rate_pct": 88.3,
+        "adverse_impact_ratio": 1.0117,
+        "passes_80pct_rule": true,
+        "mean_predicted_risk": 0.041
+      },
+      {
+        "demographic_group": "American Indian or Alaska Native",
+        "n_applications": 1332,
+        "approval_rate_pct": 76.58,
+        "adverse_impact_ratio": 0.8774,
+        "passes_80pct_rule": true,
+        "mean_predicted_risk": 0.1072
+      }
+    ]
+  }
+}

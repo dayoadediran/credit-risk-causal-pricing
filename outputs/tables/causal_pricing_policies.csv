@@ -1,0 +1,6 @@
+policy,share_receiving_discount_pct,incremental_profit_total_usd,incremental_profit_per_approved_usd,precision_positive_uplift_pct
+1_Status_Quo_No_Discount,0.0,0.0,0.0,0.0
+2_Blanket_Rate_Cut_All,100.0,-16170.0,-6.62,58.1
+3_Naive_Prime_Only_Discount,53.6,-92208.0,-37.77,50.4
+4_Causal_DR_Learner_Policy,44.1,116616.0,47.77,80.9
+5_Oracle_Upper_Bound,58.1,202871.0,83.11,100.0

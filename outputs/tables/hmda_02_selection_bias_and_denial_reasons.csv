@@ -1,0 +1,5 @@
+dti_tier,total_decisioned,approval_rate_pct,censored_denial_rate_pct,denied_for_credit_history_pct,denied_for_dti_pct,denied_for_collateral_pct,originated_high_spread_risk_pct,median_originated_spread
+1_Low_DTI (<30%),3416593,84.55,15.45,43.28,5.66,15.58,5.38,0.228
+2_Moderate_DTI (30-39%),4732271,88.78,11.22,34.99,3.75,21.23,5.98,0.299
+3_Elevated_DTI (40-49%),6436843,88.15,11.85,25.75,15.27,19.35,6.31,0.346
+4_High_DTI (50%+),2532204,49.0,51.0,20.36,62.62,4.42,8.85,0.352

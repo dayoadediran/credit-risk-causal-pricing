@@ -1,0 +1,9 @@
+channel,rate_cut_offer,approved_offers,takeup_rate_pct,avg_offered_apr_pct,funded_pd_12m_pct,avg_profit_per_funded_usd,avg_profit_per_approved_offer_usd
+aggregator,0,879,76.0,11.41,8.68,-240.31,-182.62
+aggregator,1,561,75.94,8.81,7.28,-112.19,-85.19
+branch,0,892,87.33,11.54,10.78,-50.09,-43.74
+branch,1,818,89.36,9.06,5.61,-84.28,-75.32
+direct_web,0,1673,34.55,11.63,12.46,-166.91,-57.67
+direct_web,1,2022,71.41,9.22,5.82,-75.95,-54.24
+partner_marketplace,0,1616,31.87,11.53,11.26,-107.02,-34.11
+partner_marketplace,1,1406,69.7,9.11,6.43,-5.89,-4.11

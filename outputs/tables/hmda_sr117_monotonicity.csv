@@ -1,0 +1,8 @@
+feature,expected_direction,mean_marginal_delta,violations_out_of_300,passed
+dti_pct,+1 (Higher => Higher Risk),0.00349,0,True
+cltv,+1 (Higher => Higher Risk),0.05979,0,True
+log_income,-1 (Higher => Lower Risk),-0.00141,0,True
+loan_to_income,+1 (Higher => Higher Risk),4e-05,0,True
+is_cashout_refi,+1 (Higher => Higher Risk),0.0,0,True
+is_investment_prop,+1 (Higher => Higher Risk),0.0,0,True
+tract_to_msa_income_pct,-1 (Higher => Lower Risk),-0.00507,0,True

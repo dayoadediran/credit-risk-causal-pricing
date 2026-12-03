@@ -1,0 +1,5 @@
+fico_band,total_applicants,approval_rate_pct,funded_rate_pct,thin_file_pct,observed_funded_pd_pct,true_ttd_pd_pct,selection_bias_gap_pp,avg_dti,funded_volume_mm
+1_Subprime (<600),2250,5.96,2.89,57.96,78.46,82.67,4.21,0.443,0.5
+2_Near_Prime (600-659),4361,21.97,12.82,21.92,32.02,43.75,11.73,0.363,5.76
+3_Prime (660-719),5738,61.59,38.36,6.15,8.59,11.97,3.39,0.306,28.43
+4_Super_Prime (720+),5651,92.74,58.33,0.69,2.18,2.25,0.06,0.222,56.81

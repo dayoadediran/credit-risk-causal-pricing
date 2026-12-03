@@ -1,0 +1,4 @@
+scenario,peak_unemployment_pct,mean_pd_12m_pct,mean_pd_36m_pct,stage1_ecl_12m_mm,stage2_ecl_lifetime_mm,lifetime_loss_rate_pct
+Baseline (4.1% Unemp),4.1,8.06,15.3,0.469,0.729,3.28
+Adverse (+2.5pp Shock),6.6,11.73,21.24,0.815,1.283,5.77
+Severely Adverse (+4.5pp CCAR),8.6,15.73,27.42,1.25,1.969,8.86

@@ -1,0 +1,7 @@
+feature,base_mean,oot_mean,psi,sr117_status
+interest_rate,4.6335,6.5481,4.1558,RED (Material Shift)
+rate_spread,0.4199,0.2463,0.0633,GREEN (Stable)
+annual_income,129572.4627,148073.2354,0.0482,GREEN (Stable)
+cltv,76.6882,79.6088,0.0418,GREEN (Stable)
+dti_pct,37.269,39.0394,0.0376,GREEN (Stable)
+loan_amount,343886.7586,368257.2415,0.0214,GREEN (Stable)

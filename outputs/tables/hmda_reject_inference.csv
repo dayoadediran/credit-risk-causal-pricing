@@ -1,0 +1,4 @@
+model,oot_originated_auc,oot_originated_ks,oot_originated_ece,mean_pred_risk_originated_pct,mean_pred_risk_all_denied_pct,mean_pred_risk_credit_history_denied_pct
+Naive_Originated_Only,0.6668,0.2389,0.0318,7.34,10.11,10.76
+IPW_Reject_Inference,0.6675,0.2387,0.0314,7.29,10.19,10.93
+Fuzzy_Parceling_TTD,0.6684,0.2402,0.0332,7.62,10.85,11.62
