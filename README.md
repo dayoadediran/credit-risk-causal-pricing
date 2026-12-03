@@ -18,8 +18,8 @@ This project walks through the full lending decision workflow to answer five pra
 5. How much do 3-year cash reserves need to grow in a recession, and how do we verify that our model is logical, explainable, and fair?
 
 ## Data used (real vs simulated)
-- **Real public data:** **39,793,397 real US mortgage applications** (2022 to 2024 Home Mortgage Disclosure Act, or **HMDA**, filings published by the Consumer Financial Protection Bureau), joined with Federal Reserve (**FRED**) 30-year mortgage rates and unemployment data. This real dataset powers the market funnel analysis, data-drift checks, reject inference, self-updating pricing error bars, and fair-lending audits.
-- **Simulated loan data:** Public mortgage filings never show what a declined applicant would have done if approved, whether a borrower would have accepted a lower interest rate, or how monthly defaults unfold over 3 years. To test those questions honestly, I built a separate **18,000-applicant loan simulator** (expanding into ~115,000 monthly loan records) where those alternate outcomes are known.
+- **Real public mortgage data:** **39,793,397 real US mortgage applications** (2022 to 2024 Home Mortgage Disclosure Act, or **HMDA**, filings published by the Consumer Financial Protection Bureau), joined with Federal Reserve (**FRED**) 30-year mortgage rates and unemployment data. This real dataset powers the market funnel analysis, data-drift checks, reject inference, self-updating pricing error bars, and fair-lending audits.
+- **Simulated unsecured / near-prime consumer loan book:** Public mortgage filings never show what a declined applicant would have done if approved, whether a borrower would have accepted a lower interest rate, or how monthly defaults unfold over 3 years. To test causal pricing and recession survival reserves honestly, I built a separate **18,000-applicant consumer loan simulator** (~115,000 monthly loan rows). *Note:* the simulator is intentionally scaled to a higher-risk unsecured / near-prime consumer book (8.1% 1-year and 15.3% 3-year baseline default, not prime 1% to 3% home mortgages) so rate-discount and recession-reserve tradeoffs show up clearly.
 
 ## Steps taken
 1. **Built a fast SQL warehouse on 39.79M real mortgage rows:** Downloaded the raw 2022 to 2024 HMDA files (~15 GB of CSVs), cleaned messy debt-to-income text fields in DuckDB SQL, and compressed them into Parquet files so all 39.79M rows can be queried directly from disk.
@@ -51,9 +51,9 @@ This project walks through the full lending decision workflow to answer five pra
 ### 2. Accounting for declined applicants (real HMDA + simulated)
 **Reject inference** means estimating risk for declined applicants whose repayment is never observed. I tested two standard techniques alongside a normal approved-only tree model:
 - **Inverse Probability Weighting (IPW):** Gives extra training weight to approved borrowers who look similar to declined ones.
-- **Fuzzy Parceling:** Adds declined applicants into training as partial good/bad examples with a conservative risk multiplier (`1.22x` to `1.25x`).
+- **Fuzzy Parceling:** Adds declined applicants into training as partial good/bad examples using a judgmental risk uplift (here **1.22x to 1.25x**, a standard conservative banking rule of thumb rather than a universal law, reflecting the reality that declined applicants usually carry extra negative clues outside the model).
 
-On real 2023 to 2024 approved loans, ranking accuracy (**AUC**, where 0.50 is random guessing and 1.00 is perfect separation) barely changed (**0.6668** Approved-Only vs **0.6675** IPW vs **0.6684** Fuzzy Parceling). Where reject inference actually matters is estimating true risk levels on the declined group: on real HMDA declines, Fuzzy Parceling estimated **10.85%** high-spread risk across all declines and **11.62%** for people declined for credit history, versus **7.62%** on approved loans. It keeps a lender from under-pricing risk when loosening approval cutoffs.
+On real 2023 to 2024 approved loans, ranking accuracy (**AUC**, where 0.50 is random guessing and 1.00 is perfect separation) barely changed (**0.6668** Approved-Only vs **0.6675** IPW vs **0.6684** Fuzzy Parceling). Where reject inference actually matters is estimating true risk levels on the declined group: on real HMDA declines, Fuzzy Parceling estimated **10.85%** high-spread risk across all declines and **11.62%** for people declined for credit history, versus **7.62%** on approved loans. It serves as a conservative stress check so a lender does not under-price risk when loosening approval cutoffs.
 
 ### 3. Self-updating error bars during a rate shock (real 160k future HMDA loans)
 Instead of giving one single predicted rate spread, **conformal prediction** draws an error bar designed to cover the true outcome a chosen share of the time (here **90%**).
@@ -62,10 +62,12 @@ Instead of giving one single predicted rate spread, **conformal prediction** dra
 
 <p align="center"><img src="outputs/charts/02_conformal_prediction_regime_shift.png" alt="Static vs adaptive conformal error bars across 2022 to 2024 rate shift" width="740"></p>
 
-### 4. Targeting a 1.50% interest-rate discount (simulated 18k offers)
-Cutting a borrower's **Annual Percentage Rate (APR, yearly borrowing cost)** makes them more likely to accept the loan and slightly lowers default risk, but reduces interest earned on every funded loan. Using **causal machine learning (Double ML, which separates the true effect of a price change from background borrower traits)** on the 18,000-applicant simulator:
+### 4. Targeting a 1.50% interest-rate discount (simulated 18k consumer loan offers)
+Cutting a borrower's **Annual Percentage Rate (APR, yearly borrowing cost)** makes them more likely to accept the loan and slightly lowers default risk, but reduces interest earned on every funded loan. Using **causal machine learning (Double ML, which separates the true effect of a price change from background borrower traits)** on the 18,000-applicant consumer loan simulator:
 
-| Pricing Policy (1.50% Rate Discount, Simulated) | Share Discounted | Net Profit / Approved Offer | Projected Lift / 100k Offers | Correct Targeting Rate |
+*Here, **Profitable Discount Hit Rate** means the share of discounted offers where giving the 1.50% discount actually earned positive net profit (measured against the simulator's known alternate outcomes).*
+
+| Pricing Policy (1.50% Rate Discount, Simulated) | Share Discounted | Net Profit / Approved Offer | Projected Lift / 100k Offers | Profitable Discount Hit Rate |
 |---|---:|---:|---:|---:|
 | No Discount (Baseline) | 0.0% | $0.00 | $0.00M | n/a |
 | Give Everyone 1.50% Off | 100.0% | -$6.62 | -$0.66M | 58.1% |
@@ -75,8 +77,8 @@ Cutting a borrower's **Annual Percentage Rate (APR, yearly borrowing cost)** mak
 
 Discounting the safest prime borrowers lost the most money (**-$37.77** per offer) because those customers were already likely to take the loan. Targeting the **44.1%** of rate-sensitive borrowers where extra loan volume outweighed lost interest earned **+$47.77** per offer. *(In a live bank, this rule would be confirmed with a randomized A/B test.)*
 
-### 5. Three-year recession cash reserves (simulated ~115k loan-months)
-Under bank accounting rules (**IFRS 9** and **CECL**), lenders set aside **Expected Credit Loss (ECL, total expected dollar losses over a loan's full life)**. Using a month-by-month default model tied to unemployment and **Loss Given Default (LGD, the percent of the loan balance lost if a borrower defaults)**:
+### 5. Three-year recession cash reserves (simulated ~115k consumer loan-months)
+Under bank accounting rules (**IFRS 9** and **CECL**), lenders set aside **Expected Credit Loss (ECL, total expected dollar losses over a loan's full life)**. Running a month-by-month default model on the simulated unsecured / near-prime consumer loan book (higher baseline default than prime US mortgages) tied to unemployment and **Loss Given Default (LGD, the percent of the loan balance lost if a borrower defaults)**:
 - **Baseline (4.1% unemployment):** 15.30% 3-year default rate and **3.28%** lifetime loss rate ($0.729M lifetime reserve vs $0.469M 1-year reserve).
 - **Adverse Recession (6.6% peak unemployment):** 3-year default rises to 21.24% and lifetime loss climbs to **5.77%** (**1.76x** baseline).
 - **Severe Recession (8.6% peak unemployment):** 3-year default reaches 27.42% and lifetime loss hits **8.86%** (**2.70x** baseline) because defaults and loss severity climb together.
