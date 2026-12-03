@@ -26,7 +26,7 @@ st.set_page_config(
 
 st.title("🏦 Dynamic Credit Risk, Reject Inference & Causal Pricing Lab")
 st.caption(
-    "Real-World ~40M-Row CFPB HMDA (2022–2024) + FRED Macro Analytics | "
+    "Real-World ~40M-Row CFPB HMDA (2022 to 2024) + FRED Macro Analytics | "
     "Counterfactual Double ML Pricing | 36-Month Survival IFRS-9 ECL | SR 11-7 & ECOA Governance"
 )
 
@@ -77,12 +77,12 @@ tab1, tab2, tab3, tab4 = st.tabs(
 )
 
 with tab1:
-    st.subheader("US Mortgage Macro Regime Shift & Reject Selection Bias (CFPB HMDA 2022–2024)")
+    st.subheader("US Mortgage Macro Regime Shift & Reject Selection Bias (CFPB HMDA 2022 to 2024)")
     chart1 = CHARTS_DIR / "01_hmda_40m_macro_and_selection_bias.png"
     if chart1.exists():
         st.image(str(chart1), use_container_width=True)
     if (TABLES_DIR / "hmda_01_macro_funnel_regime_shift.csv").exists():
-        st.markdown("**Full-Market Out-of-Core DuckDB Funnel (2022–2024)**")
+        st.markdown("**Full-Market Out-of-Core DuckDB Funnel (2022 to 2024)**")
         st.dataframe(pd.read_csv(TABLES_DIR / "hmda_01_macro_funnel_regime_shift.csv"), use_container_width=True)
     if (TABLES_DIR / "hmda_02_selection_bias_and_denial_reasons.csv").exists():
         st.markdown("**Reject Selection Bias & Denial Reason Decomposition by DTI Tier**")
@@ -109,7 +109,7 @@ with tab3:
         st.dataframe(stress_df, use_container_width=True)
     chart2 = CHARTS_DIR / "02_conformal_prediction_regime_shift.png"
     if chart2.exists():
-        st.markdown("**Out-of-Time Conformal Prediction Calibration Under the 2022→2024 Fed Rate Shock**")
+        st.markdown("**Out-of-Time Conformal Prediction Calibration Under the 2022 to 2024 Fed Rate Shock**")
         st.image(str(chart2), use_container_width=True)
 
 with tab4:
